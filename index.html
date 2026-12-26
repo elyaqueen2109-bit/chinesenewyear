@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>All About Chinese New Year</title>
+<style>
+  :root{
+    --red:#d62828; --red2:#8f1414; --gold:#ffd166; --gold2:#f4a300;
+    --cream:#fff7e6; --deep:#3a1c1c; --green:#2ec4b6; --white:#fff;
+    --ink:#2b1a1a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;
+    background:
+      radial-gradient(circle at 50% -10%, rgba(255,255,255,.22), transparent 45%),
+      linear-gradient(180deg,#6e0d0d 0%, #a51c1c 35%, #d9480f 70%, #ffd166 100%);
+    color:var(--ink); min-height:100vh; overflow-x:hidden;
+  }
+  .lanterns{position:fixed;inset:0 0 auto 0;height:64px;z-index:5;pointer-events:none;display:flex;justify-content:space-around;align-items:flex-start;padding:0 10px}
+  .lantern{width:22px;height:30px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 30% 30%,#fff,#e63946 60%);box-shadow:0 0 14px #ffb703,0 0 28px #ff6b6b;animation:sway 2.4s ease-in-out infinite}
+  .lantern:nth-child(2n){animation-delay:.4s;background:radial-gradient(circle at 30% 30%,#fff,#ffd166 60%)}
+  .lantern:nth-child(3n){animation-delay:.8s}
+  @keyframes sway{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+  .confetti span{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+  .app{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:78px 16px 24px;min-height:100vh;display:flex;flex-direction:column}
+  .screen{display:none;flex:1;flex-direction:column;align-items:center;animation:fadeIn .35s ease}
+  .screen.active{display:flex}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+  h1{font-size:clamp(30px,5.5vw,58px);color:#fff;text-shadow:0 4px 0 #5a0b0b,0 0 24px rgba(255,209,102,.6);letter-spacing:1px;text-align:center}
+  .sub{color:#fff3d6;font-size:clamp(15px,2vw,20px);margin-top:10px;text-align:center;opacity:.95}
+
+  .btn{font-family:inherit;font-size:clamp(16px,2vw,22px);font-weight:700;padding:14px 30px;border-radius:999px;border:none;cursor:pointer;background:linear-gradient(180deg,#ffd166,#f4a300);color:#3a1c1c;box-shadow:0 6px 0 #a85f00,0 12px 24px rgba(0,0,0,.25);transition:transform .12s, box-shadow .12s;text-decoration:none;display:inline-block}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a85f00}
+  .btn.red{background:linear-gradient(180deg,#ff6b6b,#d62828);color:#fff;box-shadow:0 6px 0 #7a0f0f}
+  .btn.small{font-size:15px;padding:10px 18px;box-shadow:0 4px 0 #a85f00}
+  .btn.vk{background:linear-gradient(180deg,#5b9dff,#2d6fe0);color:#fff;box-shadow:0 6px 0 #1a4ba8;font-size:clamp(14px,1.7vw,17px);padding:11px 22px}
+  .btn.ghost{background:rgba(255,255,255,.18);color:#fff;border:1.5px solid rgba(255,255,255,.55);box-shadow:none;backdrop-filter:blur(8px)}
+
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0 10px;width:100%}
+  .tab{display:flex;align-items:center;gap:8px;cursor:pointer;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.55);backdrop-filter:blur(8px);color:#fff;font-weight:800;font-size:clamp(14px,1.6vw,17px);padding:10px 16px;border-radius:999px;transition:.2s;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .tab:hover{background:rgba(255,255,255,.3)}
+  .tab.active{background:linear-gradient(180deg,#ffd166,#f4a300);color:#3a1c1c;border-color:#fff;box-shadow:0 6px 0 #a85f00}
+  .tab .dot{width:10px;height:10px;border-radius:50%;background:#ff6b6b}
+  .tab.active .dot{background:#2ec4b6}
+
+  .tab-content{width:100%;max-width:1080px;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start;margin-bottom:10px}
+  @media(max-width:820px){.tab-content{grid-template-columns:1fr}}
+  .tab-img{width:100%;aspect-ratio:1/1;border-radius:24px;overflow:hidden;border:6px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.18),0 18px 36px rgba(0,0,0,.3);background:#ffe8b0}
+  .tab-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .tab-text{background:rgba(255,247,230,.96);border-radius:22px;padding:18px 20px;box-shadow:0 6px 0 rgba(0,0,0,.15);text-align:left}
+  .tab-text h2{font-size:clamp(20px,2.4vw,28px);color:var(--red2);line-height:1.2;margin-bottom:8px}
+  .tab-text p{font-size:clamp(15px,1.7vw,17px);line-height:1.55;color:#3a2a2a;margin-top:8px;transition:background .2s, color .2s;border-radius:6px;padding:2px 4px}
+  .tab-text p.speaking{background:#ffe08a;color:#3a1c1c}
+  .tab-text .hl{background:#ffe08a;border-radius:6px;padding:0 4px}
+
+  .listen-row{display:flex;gap:10px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+  .listen-btn{font-family:inherit;font-size:15px;font-weight:800;padding:8px 14px;border-radius:999px;border:2px solid #f4a300;background:#fff;color:#5a1a1a;cursor:pointer}
+  .listen-btn:hover{background:#fff4d6}
+  .listen-btn.playing{background:#b8ff8a;border-color:#2e7d32;color:#0b3d0b}
+
+  /* Sub-tabs for tasks */
+  .sub-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+  .sub-tab{font-family:inherit;font-size:14px;font-weight:800;padding:8px 14px;border-radius:999px;border:2px solid #e8b23a;background:#fff;color:#5a1a1a;cursor:pointer;transition:.15s}
+  .sub-tab:hover{background:#fff4d6}
+  .sub-tab.active{background:linear-gradient(180deg,#ffd166,#f4a300);color:#3a1c1c;box-shadow:0 4px 0 #a85f00}
+
+  .tasks{width:100%;max-width:1080px;background:rgba(255,247,230,.96);border-radius:22px;padding:16px 20px;box-shadow:0 6px 0 rgba(0,0,0,.15);text-align:left;margin-top:6px}
+  .tasks h3{color:var(--red2);font-size:clamp(17px,2vw,22px);margin-bottom:10px}
+  .task{margin-top:14px;padding-top:12px;border-top:2px dashed rgba(214,40,40,.25)}
+  .task:first-of-type{border-top:none;padding-top:0}
+  .task .q{font-weight:800;color:#5a1a1a;font-size:clamp(15px,1.8vw,18px);margin-bottom:6px}
+  .choice-row{display:flex;gap:8px;flex-wrap:wrap}
+  .choice{font-family:inherit;font-size:15px;font-weight:700;padding:8px 14px;border-radius:999px;border:2px solid #e8b23a;background:#fff;color:#5a1a1a;cursor:pointer;transition:.15s}
+  .choice:hover{background:#fff4d6}
+  .choice.correct{background:#b8ff8a;border-color:#2e7d32;color:#0b3d0b}
+  .choice.wrong{background:#ffc9c9;border-color:#d62828;color:#7a0f0f}
+  .fill{font-family:inherit;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid #e8b23a;background:#fff;color:#3a1c1c;width:200px}
+  .fill.correct{border-color:#2e7d32;background:#eaffd9}
+  .fill.wrong{border-color:#d62828;background:#ffe3e3}
+  .task .hint{font-size:13px;color:#7a5a3a;margin-top:4px;font-style:italic}
+  .task .feedback{font-size:14px;font-weight:700;margin-top:6px;min-height:18px}
+  .feedback.ok{color:#1b7a1b}
+  .feedback.no{color:#b71c1c}
+  .model{margin-top:6px;font-size:14px;color:#3a2a2a;background:#fff4d6;border-left:4px solid #f4a300;padding:6px 10px;border-radius:8px;display:none}
+  .model.show{display:block}
+
+  /* Match */
+  .match-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+  @media(max-width:640px){.match-grid{grid-template-columns:1fr}}
+  .match-col{display:flex;flex-direction:column;gap:8px}
+  .match-item{font-size:15px;font-weight:700;padding:10px 12px;border-radius:12px;border:2px solid #e8b23a;background:#fff;color:#5a1a1a;cursor:pointer}
+  .match-item.selected{background:#fff4d6;border-color:#d62828}
+  .match-item.matched{background:#eaffd9;border-color:#2e7d32;cursor:default;opacity:.85}
+
+  .final h1{font-size:clamp(28px,5vw,52px)}
+  .score{font-size:clamp(20px,3vw,30px);color:#fff;margin-top:12px;text-shadow:0 2px 0 #5a0b0b}
+  .nav-row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0 4px}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#3a1c1c;color:#fff;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:50;font-weight:700}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .discuss{width:100%;max-width:900px;background:rgba(255,247,230,.96);border-radius:22px;padding:16px 20px;box-shadow:0 6px 0 rgba(0,0,0,.15);text-align:left;margin-top:10px}
+  .discuss h3{color:var(--red2);font-size:clamp(17px,2vw,22px);margin-bottom:8px}
+  .discuss ul{padding-left:20px;margin-top:6px}
+  .discuss li{margin-top:8px;font-size:clamp(15px,1.7vw,17px);line-height:1.5;color:#3a2a2a}
+</style>
+</head>
+<body>
+
+<div class="lanterns" aria-hidden="true">
+  <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
+  <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
+  <div class="lantern"></div><div class="lantern"></div><div class="lantern"></div>
+</div>
+<div class="confetti" id="confetti"></div>
+
+<div class="app">
+  <section class="screen active" id="screen-start">
+    <div style="font-size:54px;margin-bottom:4px">🏮</div>
+    <h1>All About Chinese New Year</h1>
+    <p class="sub">4 tabs • read & listen • tasks • retell</p>
+    <div style="margin-top:26px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+      <button class="btn" id="btn-start">Start</button>
+      <a class="btn vk" href="https://vk.ru/englishlessonstore" target="_blank" rel="noopener">VK: englishlessonstore</a>
+    </div>
+  </section>
+
+  <section class="screen" id="screen-main">
+    <div style="width:100%;display:flex;justify-content:flex-end;margin-bottom:4px">
+      <button class="btn small" id="btn-finish">Retell the text ➡️</button>
+    </div>
+    <div class="tabs" id="tabs"></div>
+    <div id="tab-body"></div>
+  </section>
+
+  <section class="screen" id="screen-quiz">
+    <h1 style="font-size:clamp(24px,4vw,40px)">Retell the text</h1>
+    <p class="sub" style="color:#fff3d6">Answer the questions in full sentences. Then discuss.</p>
+    <div class="tasks" id="quiz-body" style="max-width:900px"></div>
+    <div class="discuss">
+      <h3>Think & discuss</h3>
+      <ul>
+        <li>What do you think is the most interesting Chinese New Year tradition? Why?</li>
+        <li>Compare Chinese New Year with a holiday in your country. What is similar? What is different?</li>
+        <li>Would you like to celebrate Chinese New Year? Why / why not?</li>
+        <li>Why do you think red is an important colour in China?</li>
+      </ul>
+    </div>
+    <div class="nav-row">
+      <button class="btn" id="btn-check-quiz">Check answers</button>
+      <button class="btn red small" id="btn-back-main">Back to tabs</button>
+    </div>
+    <div class="score" id="quiz-score"></div>
+  </section>
+
+  <section class="screen" id="screen-final">
+    <div style="font-size:60px">🎉</div>
+    <h1>Great job!</h1>
+    <p class="sub">You know a lot about Chinese New Year now.</p>
+    <div style="margin-top:22px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+      <a class="btn vk" href="https://vk.ru/englishlessonstore" target="_blank" rel="noopener">VK: englishlessonstore</a>
+      <button class="btn" id="btn-again">Play again</button>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/* ---------- 4 tabs: full text + 4 sub-task types ---------- */
+const TABS = [
+  {
+    key:"china", label:"China", img:"cn1",
+    title:"China",
+    paragraphs:[
+      "China is a country in Northeast Asia. It is one of the largest countries in the world. It has over 1.4 billion people.",
+      "The capital city of China is Beijing.",
+      "There are many mountains in China, especially in the west. There are large rivers, such as the Yangtze and the Yellow River. There are deserts, forests and a long coast.",
+      "The north is cooler. The south is hot. There are monsoons and rainforests in the south.",
+      "Many Chinese people speak Mandarin. Other Chinese people speak Cantonese. There are also lots of other languages spoken in different parts of China."
+    ],
+    tasks:{
+      tf:[
+        {q:"China has more than 1.4 billion people.", answer:"T", hint:"Paragraph 1."},
+        {q:"The south of China is cooler than the north.", answer:"F", hint:"Paragraph 4."},
+        {q:"People in China only speak Mandarin.", answer:"F", hint:"Paragraph 5."}
+      ],
+      mc:[
+        {q:"What is the capital of China?", options:["Shanghai","Beijing","Hong Kong"], answer:"Beijing"},
+        {q:"Which two rivers are mentioned?", options:["Amazon and Nile","Yangtze and Yellow River","Thames and Seine"], answer:"Yangtze and Yellow River"},
+        {q:"What is the north of China like?", options:["Hot","Cooler","Very wet"], answer:"Cooler"}
+      ],
+      gap:[
+        {q:"China is a country in ______ Asia.", answer:["northeast"], hint:"One word."},
+        {q:"The capital city of China is ______.", answer:["beijing"], hint:"One word."},
+        {q:"Many Chinese people speak ______.", answer:["mandarin"], hint:"One word."}
+      ],
+      match:[
+        {left:"1.4 billion", right:"people in China"},
+        {left:"Beijing", right:"the capital city"},
+        {left:"Yangtze", right:"a large river"},
+        {left:"Mandarin", right:"a language"}
+      ]
+    }
+  },
+  {
+    key:"zodiac", label:"Zodiac & New Year", img:"cn2",
+    title:"The Chinese Zodiac & Chinese New Year",
+    paragraphs:[
+      "Chinese New Year is a very important festival in China.",
+      "The date of Chinese New Year changes each year because it follows a very old calendar which is linked to the phases of the Moon. Chinese New Year is in January or February.",
+      "Each year is named after an animal. There are 12 different animals in the zodiac.",
+      "People often say that you are a bit like the animal of the year in which you were born. For example, people born in the year of the ox are supposed to be patient, and those born in the year of the rat are clever."
+    ],
+    tasks:{
+      tf:[
+        {q:"Chinese New Year is on the same date every year.", answer:"F", hint:"Paragraph 2."},
+        {q:"There are 12 animals in the Chinese zodiac.", answer:"T", hint:"Paragraph 3."},
+        {q:"People born in the year of the ox are supposed to be clever.", answer:"F", hint:"Paragraph 4."}
+      ],
+      mc:[
+        {q:"When is Chinese New Year?", options:["June or July","January or February","October"], answer:"January or February"},
+        {q:"Why does the date change every year?", options:["It follows the Sun","It follows the Moon","It follows the stars"], answer:"It follows the Moon"},
+        {q:"People born in the year of the rat are…", options:["patient","clever","lazy"], answer:"clever"}
+      ],
+      gap:[
+        {q:"There are ______ animals in the zodiac.", answer:["12","twelve"], hint:"A number."},
+        {q:"The date follows the phases of the ______.", answer:["moon"], hint:"One word."},
+        {q:"People born in the year of the ox are supposed to be ______.", answer:["patient"], hint:"One word."}
+      ],
+      match:[
+        {left:"Ox", right:"patient"},
+        {left:"Rat", right:"clever"},
+        {left:"12", right:"animals in the zodiac"},
+        {left:"January or February", right:"Chinese New Year"}
+      ]
+    }
+  },
+  {
+    key:"preparing", label:"Preparing", img:"cn3",
+    title:"Preparing for Chinese New Year",
+    paragraphs:[
+      "Before the festival starts, people clean their houses and gardens to sweep away any bad luck.",
+      "To get ready for the festival, people decorate their house with paper scrolls. These have good luck messages on them."
+    ],
+    tasks:{
+      tf:[
+        {q:"People clean their houses to bring bad luck.", answer:"F", hint:"Paragraph 1."},
+        {q:"Paper scrolls have good luck messages on them.", answer:"T", hint:"Paragraph 2."}
+      ],
+      mc:[
+        {q:"Why do people clean their houses before the festival?", options:["To find money","To sweep away bad luck","To decorate the garden"], answer:"To sweep away bad luck"},
+        {q:"What do people put on their doors?", options:["Paper scrolls","Red envelopes","Fortune cookies"], answer:"Paper scrolls"}
+      ],
+      gap:[
+        {q:"People clean their houses to sweep away bad ______.", answer:["luck"], hint:"One word."},
+        {q:"People decorate their house with paper ______.", answer:["scrolls"], hint:"One word."},
+        {q:"Paper scrolls have good luck ______ on them.", answer:["messages"], hint:"One word."}
+      ],
+      match:[
+        {left:"Clean the house", right:"to sweep away bad luck"},
+        {left:"Paper scrolls", right:"good luck messages"},
+        {left:"Before the festival", right:"people clean and decorate"}
+      ]
+    }
+  },
+  {
+    key:"celebrations", label:"Celebrations", img:"cn4",
+    title:"Celebrations, Food & Clothes",
+    paragraphs:[
+      "Many families gather together on New Year's Eve. They share a traditional meal. In the north of China, people usually eat steamed dumplings called jiaozi. In the south of China, people usually eat a sticky sweet rice cake called nian gao.",
+      "The celebrations begin on the following day. People wear new clothes, eat special food, visit relatives and may go to the temple.",
+      "People often wear traditional clothes or have brand new clothes to wear for Chinese New Year. For lots of people red is a very popular colour to choose, as it is thought to be lucky!",
+      "Children may wake up to find red envelopes filled with money or sweets under their pillow. Relatives also give the children red envelopes when they visit.",
+      "Often people will worship together either at a temple or at home. They welcome the new year.",
+      "Many families will have traditional dishes that they eat during the festival. People in different parts of China may have different traditional dishes which they share with family and friends.",
+      "People often eat fortune cookies and find the lucky messages hidden inside them!",
+      "Many people have special fruit in their homes at Chinese New Year to bring them luck. These lucky fruits include mandarins and apples.",
+      "People may also share special sweets for Chinese New Year.",
+      "There may be lion or dragon dances in the streets and everyone comes out to watch. It is very exciting!"
+    ],
+    tasks:{
+      tf:[
+        {q:"People in the north eat nian gao on New Year's Eve.", answer:"F", hint:"Paragraph 1."},
+        {q:"Red is a popular colour because it is thought to be lucky.", answer:"T", hint:"Paragraph 3."},
+        {q:"Children get red envelopes from their relatives.", answer:"T", hint:"Paragraph 4."}
+      ],
+      mc:[
+        {q:"What do people eat in the north of China on New Year's Eve?", options:["Nian gao","Jiaozi","Fortune cookies"], answer:"Jiaozi"},
+        {q:"What fruit brings luck at Chinese New Year?", options:["Bananas and grapes","Mandarins and apples","Oranges and pears"], answer:"Mandarins and apples"},
+        {q:"What can people watch in the streets?", options:["Lion and dragon dances","Fireworks only","A football match"], answer:"Lion and dragon dances"}
+      ],
+      gap:[
+        {q:"In the north, people eat dumplings called ______.", answer:["jiaozi"], hint:"One word."},
+        {q:"In the south, people eat a rice cake called ______.", answer:["nian gao"], hint:"Two words."},
+        {q:"Children find red ______ under their pillow.", answer:["envelopes"], hint:"One word."},
+        {q:"People eat ______ cookies with lucky messages.", answer:["fortune"], hint:"One word."}
+      ],
+      match:[
+        {left:"Jiaozi", right:"dumplings in the north"},
+        {left:"Nian gao", right:"a sweet rice cake in the south"},
+        {left:"Red envelopes", right:"money or sweets for children"},
+        {left:"Mandarins and apples", right:"lucky fruit"},
+        {left:"Lion and dragon dances", right:"in the streets"}
+      ]
+    }
+  }
+];
+
+/* ---------- Final retell ---------- */
+const RETELL = [
+  {q:"Where is China?", keys:["northeast","asia"], model:"China is in Northeast Asia."},
+  {q:"What is the capital of China?", keys:["beijing"], model:"The capital of China is Beijing."},
+  {q:"What languages do people speak in China?", keys:["mandarin","cantonese"], model:"Many people speak Mandarin and Cantonese."},
+  {q:"When is Chinese New Year?", keys:["january","february"], model:"Chinese New Year is in January or February."},
+  {q:"Why does the date of Chinese New Year change?", keys:["moon","calendar"], model:"It changes because it follows the phases of the Moon."},
+  {q:"How many animals are in the zodiac?", keys:["12","twelve"], model:"There are twelve animals in the zodiac."},
+  {q:"Why do people clean their houses before the festival?", keys:["bad luck","sweep"], model:"They clean their houses to sweep away bad luck."},
+  {q:"What do people eat in the north of China on New Year's Eve?", keys:["jiaozi","dumplings"], model:"They eat steamed dumplings called jiaozi."},
+  {q:"What do children find under their pillow?", keys:["red envelopes","envelopes"], model:"They find red envelopes with money or sweets."},
+  {q:"What dances can people watch in the streets?", keys:["lion","dragon"], model:"People can watch lion and dragon dances."}
+];
+
+/* ---------- State ---------- */
+let activeTab = 0;
+let activeSub = "tf"; // tf | mc | gap | match
+let muted = false;
+let audioCtx = null;
+let speechUtterance = null;
+let speechTimer = null;
+let speakingIndex = -1;
+
+/* ---------- Confetti ---------- */
+(function makeConfetti(){
+  const c = document.getElementById('confetti');
+  const colors = ['#ffd166','#ff6b6b','#2ec4b6','#fff','#ff9ff3','#b8ff8a'];
+  for(let i=0;i<36;i++){
+    const s = document.createElement('span');
+    s.style.left = Math.random()*100 + 'vw';
+    s.style.background = colors[Math.floor(Math.random()*colors.length)];
+    s.style.animationDuration = (5 + Math.random()*8) + 's';
+    s.style.animationDelay = (-Math.random()*8) + 's';
+    s.style.opacity = 0.5 + Math.random()*0.5;
+    c.appendChild(s);
+  }
+})();
+
+/* ---------- Screens ---------- */
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+/* ---------- Smart image ---------- */
+const EXTS = ['jpg','png','jpeg','webp'];
+function loadSmart(imgEl, base){
+  let i = 0;
+  function tryNext(){
+    if(i >= EXTS.length){
+      imgEl.onerror = null;
+      imgEl.src = "data:image/svg+xml;utf8," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400">
+           <rect width="100%" height="100%" fill="#ffe8b0"/>
+           <text x="50%" y="50%" font-size="30" text-anchor="middle" fill="#8f1414">${base}</text>
+         </svg>`);
+      return;
+    }
+    imgEl.src = base + "." + EXTS[i++];
+  }
+  imgEl.onerror = tryNext;
+  tryNext();
+}
+
+/* ---------- Sound ---------- */
+function ensureAudio(){
+  if(!audioCtx){ try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if(audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+}
+function tone(freq, dur, type='sine', vol=0.14, delay=0){
+  if(muted) return; ensureAudio(); if(!audioCtx) return;
+  const t0 = audioCtx.currentTime + delay;
+  const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+  osc.type = type; osc.frequency.setValueAtTime(freq, t0);
+  g.gain.setValueAtTime(0.0001, t0);
+  g.gain.exponentialRampToValueAtTime(vol, t0+0.01);
+  g.gain.exponentialRampToValueAtTime(0.0001, t0+dur);
+  osc.connect(g).connect(audioCtx.destination);
+  osc.start(t0); osc.stop(t0+dur+0.02);
+}
+function soundOk(){ tone(660,.15,'sine',.12,0); tone(990,.2,'sine',.1,.08); }
+function soundNo(){ tone(220,.22,'triangle',.1,0); }
+function soundClick(){ tone(520,.06,'square',.05,0); }
+
+/* ---------- Toast ---------- */
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ---------- Tabs ---------- */
+function buildTabs(){
+  const tabs = document.getElementById('tabs');
+  tabs.innerHTML = '';
+  TABS.forEach((t,i)=>{
+    const el = document.createElement('button');
+    el.className = 'tab' + (i===activeTab ? ' active' : '');
+    el.innerHTML = `<span class="dot"></span>${t.label}`;
+    el.addEventListener('click', ()=>{ soundClick(); stopSpeech(); activeTab = i; buildTabs(); renderTab(); });
+    tabs.appendChild(el);
+  });
+}
+
+function renderTab(){
+  const t = TABS[activeTab];
+  const body = document.getElementById('tab-body');
+
+  body.innerHTML = `
+    <div class="tab-content">
+      <div class="tab-img"><img id="tab-img" alt="${t.title}"></div>
+      <div class="tab-text" id="tab-text">
+        <h2>${t.title}</h2>
+        <div class="listen-row">
+          <button class="listen-btn" id="btn-listen">🔊 Listen</button>
+          <button class="listen-btn" id="btn-stop" style="display:none">⏹ Stop</button>
+        </div>
+        ${t.paragraphs.map((p,i)=>`<p data-p="${i}">${p}</p>`).join('')}
+      </div>
+    </div>
+    <div class="tasks">
+      <h3>Reading tasks</h3>
+      <div class="sub-tabs" id="sub-tabs"></div>
+      <div id="tasks-body"></div>
+    </div>
+  `;
+
+  loadSmart(document.getElementById('tab-img'), t.img);
+  buildSubTabs();
+  renderSubTasks();
+  setupSpeech();
+}
+
+/* ---------- Sub tabs ---------- */
+const SUB_LABELS = { tf:"True / False", mc:"Multiple choice", gap:"Fill in the gap", match:"Match the halves" };
+
+function buildSubTabs(){
+  const st = document.getElementById('sub-tabs');
+  st.innerHTML = '';
+  Object.keys(SUB_LABELS).forEach(key=>{
+    const b = document.createElement('button');
+    b.className = 'sub-tab' + (key===activeSub ? ' active' : '');
+    b.textContent = SUB_LABELS[key];
+    b.addEventListener('click', ()=>{ soundClick(); activeSub = key; buildSubTabs(); renderSubTasks(); });
+    st.appendChild(b);
+  });
+}
+
+function renderSubTasks(){
+  const t = TABS[activeTab];
+  const container = document.getElementById('tasks-body');
+  container.innerHTML = '';
+
+  if(activeSub === 'tf'){
+    renderTF(t.tasks.tf, container);
+  } else if(activeSub === 'mc'){
+    renderMC(t.tasks.mc, container);
+  } else if(activeSub === 'gap'){
+    renderGap(t.tasks.gap, container);
+  } else if(activeSub === 'match'){
+    renderMatch(t.tasks.match, container);
+  }
+}
+
+/* ---------- Task renderers ---------- */
+function renderTF(tasks, container){
+  tasks.forEach((task, idx)=>{
+    const wrap = document.createElement('div'); wrap.className = 'task';
+    const q = document.createElement('div'); q.className = 'q'; q.textContent = (idx+1)+'. '+task.q;
+    const row = document.createElement('div'); row.className = 'choice-row';
+    const fb = document.createElement('div'); fb.className = 'feedback';
+    ['T','F'].forEach(val=>{
+      const b = document.createElement('button'); b.className = 'choice';
+      b.textContent = val==='T' ? 'True' : 'False';
+      b.addEventListener('click', ()=>{
+        if(row.dataset.done) return;
+        row.dataset.done = '1';
+        const ok = (val === task.answer);
+        b.classList.add(ok ? 'correct' : 'wrong');
+        if(!ok) row.querySelectorAll('.choice').forEach(x=>{
+          if((x.textContent==='True'?'T':'F') === task.answer) x.classList.add('correct');
+        });
+        fb.textContent = ok ? '✅ Correct!' : '❌ Not quite. ' + (task.hint || '');
+        fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+        ok ? soundOk() : soundNo();
+      });
+      row.appendChild(b);
+    });
+    wrap.appendChild(q); wrap.appendChild(row); wrap.appendChild(fb);
+    container.appendChild(wrap);
+  });
+}
+
+function renderMC(tasks, container){
+  tasks.forEach((task, idx)=>{
+    const wrap = document.createElement('div'); wrap.className = 'task';
+    const q = document.createElement('div'); q.className = 'q'; q.textContent = (idx+1)+'. '+task.q;
+    const row = document.createElement('div'); row.className = 'choice-row';
+    const fb = document.createElement('div'); fb.className = 'feedback';
+    task.options.forEach(opt=>{
+      const b = document.createElement('button'); b.className = 'choice'; b.textContent = opt;
+      b.addEventListener('click', ()=>{
+        if(row.dataset.done) return;
+        row.dataset.done = '1';
+        const ok = (opt === task.answer);
+        b.classList.add(ok ? 'correct' : 'wrong');
+        if(!ok) row.querySelectorAll('.choice').forEach(x=>{ if(x.textContent === task.answer) x.classList.add('correct'); });
+        fb.textContent = ok ? '✅ Correct!' : '❌ Not quite. Correct answer: ' + task.answer;
+        fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+        ok ? soundOk() : soundNo();
+      });
+      row.appendChild(b);
+    });
+    wrap.appendChild(q); wrap.appendChild(row); wrap.appendChild(fb);
+    container.appendChild(wrap);
+  });
+}
+
+function renderGap(tasks, container){
+  tasks.forEach((task, idx)=>{
+    const wrap = document.createElement('div'); wrap.className = 'task';
+    const q = document.createElement('div'); q.className = 'q'; q.textContent = (idx+1)+'. '+task.q;
+    const input = document.createElement('input'); input.className = 'fill'; input.placeholder = 'Type here…';
+    const btn = document.createElement('button'); btn.className = 'choice'; btn.textContent = 'Check'; btn.style.marginLeft = '8px';
+    const fb = document.createElement('div'); fb.className = 'feedback';
+    btn.addEventListener('click', ()=>{
+      const val = input.value.trim().toLowerCase();
+      const answers = (Array.isArray(task.answer) ? task.answer : [task.answer]).map(a=>a.toLowerCase());
+      const ok = answers.includes(val);
+      input.classList.remove('correct','wrong');
+      input.classList.add(ok ? 'correct' : 'wrong');
+      fb.textContent = ok ? '✅ Correct!' : '❌ Not quite. ' + (task.hint || '');
+      fb.className = 'feedback ' + (ok ? 'ok' : 'no');
+      ok ? soundOk() : soundNo();
+    });
+    wrap.appendChild(q); wrap.appendChild(input); wrap.appendChild(btn); wrap.appendChild(fb);
+    container.appendChild(wrap);
+  });
+}
+
+function renderMatch(pairs, container){
+  const wrap = document.createElement('div'); wrap.className = 'task';
+  const q = document.createElement('div'); q.className = 'q'; q.textContent = 'Match the halves of the sentences.';
+  const grid = document.createElement('div'); grid.className = 'match-grid';
+
+  const leftCol = document.createElement('div'); leftCol.className = 'match-col';
+  const rightCol = document.createElement('div'); rightCol.className = 'match-col';
+
+  const lefts = pairs.map((p,i)=>({text:p.left, id:i}));
+  const rights = pairs.map((p,i)=>({text:p.right, id:i})).sort(()=>Math.random()-0.5);
+
+  let selectedLeft = null;
+  const matchedCount = { n: 0 };
+
+  lefts.forEach(l=>{
+    const el = document.createElement('div'); el.className = 'match-item'; el.textContent = l.text;
+    el.dataset.id = l.id;
+    el.addEventListener('click', ()=>{
+      if(el.classList.contains('matched')) return;
+      leftCol.querySelectorAll('.match-item').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected');
+      selectedLeft = el;
+    });
+    leftCol.appendChild(el);
+  });
+
+  rights.forEach(r=>{
+    const el = document.createElement('div'); el.className = 'match-item'; el.textContent = r.text;
+    el.dataset.id = r.id;
+    el.addEventListener('click', ()=>{
+      if(el.classList.contains('matched') || !selectedLeft) return;
+      if(selectedLeft.dataset.id === el.dataset.id){
+        selectedLeft.classList.add('matched'); selectedLeft.classList.remove('selected');
+        el.classList.add('matched');
+        selectedLeft = null;
+        matchedCount.n++;
+        soundOk();
+        if(matchedCount.n === pairs.length){
+          const fb = document.createElement('div'); fb.className = 'feedback ok'; fb.textContent = '✅ All matched!';
+          wrap.appendChild(fb);
+        }
+      } else {
+        el.classList.add('wrong');
+        soundNo();
+        setTimeout(()=>el.classList.remove('wrong'), 400);
+      }
+    });
+    rightCol.appendChild(el);
+  });
+
+  grid.appendChild(leftCol); grid.appendChild(rightCol);
+  wrap.appendChild(q); wrap.appendChild(grid);
+  container.appendChild(wrap);
+}
+
+/* ---------- Speech (British male voice + highlight) ---------- */
+function pickBritishMaleVoice(){
+  const voices = speechSynthesis.getVoices();
+  if(!voices.length) return null;
+  // 1) en-GB + male-ish
+  let v = voices.find(v => /en-GB/i.test(v.lang) && /male|daniel|arthur|oliver|george/i.test(v.name));
+  if(v) return v;
+  // 2) en-GB any
+  v = voices.find(v => /en-GB/i.test(v.lang));
+  if(v) return v;
+  // 3) en + male
+  v = voices.find(v => /en/i.test(v.lang) && /male|daniel|alex|tom/i.test(v.name));
+  if(v) return v;
+  // 4) any en
+  return voices.find(v => /en/i.test(v.lang)) || voices[0];
+}
+
+function setupSpeech(){
+  const btnListen = document.getElementById('btn-listen');
+  const btnStop = document.getElementById('btn-stop');
+  if(!btnListen) return;
+
+  if(!('speechSynthesis' in window)){
+    btnListen.textContent = '🔇 No speech';
+    btnListen.disabled = true;
+    return;
+  }
+
+  btnListen.onclick = ()=>{
+    stopSpeech();
+    const t = TABS[activeTab];
+    const ps = Array.from(document.querySelectorAll('#tab-text p[data-p]'));
+    if(!ps.length) return;
+
+    const voice = pickBritishMaleVoice();
+    btnListen.style.display = 'none';
+    btnStop.style.display = 'inline-block';
+
+    // читаем по предложению
+    let i = 0;
+    function next(){
+      if(i >= ps.length){ stopSpeech(); return; }
+      ps.forEach(p=>p.classList.remove('speaking'));
+      ps[i].classList.add('speaking');
+      speakingIndex = i;
+
+      const text = ps[i].textContent;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.95;
+      u.pitch = 0.9;
+      if(voice) u.voice = voice;
+      u.onend = ()=>{ i++; next(); };
+      u.onerror = ()=>{ i++; next(); };
+      speechUtterance = u;
+      speechSynthesis.speak(u);
+    }
+    next();
+  };
+
+  btnStop.onclick = ()=>{ stopSpeech(); };
+}
+
+function stopSpeech(){
+  if('speechSynthesis' in window){
+    speechSynthesis.cancel();
+  }
+  document.querySelectorAll('#tab-text p').forEach(p=>p.classList.remove('speaking'));
+  const btnListen = document.getElementById('btn-listen');
+  const btnStop = document.getElementById('btn-stop');
+  if(btnListen) btnListen.style.display = 'inline-block';
+  if(btnStop) btnStop.style.display = 'none';
+  speakingIndex = -1;
+}
+
+/* ---------- Final retell ---------- */
+function renderRetell(){
+  const container = document.getElementById('quiz-body');
+  container.innerHTML = '';
+  document.getElementById('quiz-score').textContent = '';
+
+  RETELL.forEach((task, idx)=>{
+    const wrap = document.createElement('div'); wrap.className = 'task';
+    const q = document.createElement('div'); q.className = 'q'; q.textContent = (idx+1)+'. '+task.q;
+    const input = document.createElement('input'); input.className = 'fill'; input.style.width = '100%'; input.style.maxWidth = '620px'; input.placeholder = 'Answer in a full sentence…';
+    const btn = document.createElement('button'); btn.className = 'choice'; btn.textContent = 'Check'; btn.style.marginLeft = '8px';
+    const fb = document.createElement('div'); fb.className = 'feedback';
+    const model = document.createElement('div'); model.className = 'model'; model.textContent = 'Model answer: ' + task.model;
+
+    btn.addEventListener('click', ()=>{
+      const val = input.value.trim().toLowerCase();
+      const keys = (task.keys||[]).map(k=>k.toLowerCase());
+      const ok = keys.some(k=>val.includes(k));
+      input.classList.remove('correct','wrong');
+      input.classList.add(ok ? 'correct' : 'wrong');
+      if(ok){ fb.textContent = '✅ Good answer!'; fb.className = 'feedback ok'; soundOk(); }
+      else { fb.textContent = '❌ Try again or check the model answer.'; fb.className = 'feedback no'; model.classList.add('show'); soundNo(); }
+    });
+
+    wrap.appendChild(q); wrap.appendChild(input); wrap.appendChild(btn); wrap.appendChild(model); wrap.appendChild(fb);
+    container.appendChild(wrap);
+  });
+}
+
+function checkRetell(){
+  let correct = 0;
+  const tasks = document.querySelectorAll('#quiz-body .task');
+  tasks.forEach((task, idx)=>{
+    const input = task.querySelector('input');
+    const val = input.value.trim().toLowerCase();
+    const keys = (RETELL[idx].keys||[]).map(k=>k.toLowerCase());
+    if(keys.some(k=>val.includes(k))) correct++;
+  });
+  document.getElementById('quiz-score').textContent = 'Correct: ' + correct + ' / ' + RETELL.length;
+  soundOk();
+}
+
+/* ---------- Init & events ---------- */
+buildTabs();
+renderTab();
+renderRetell();
+
+document.getElementById('btn-start').addEventListener('click', ()=>{ ensureAudio(); soundClick(); show('screen-main'); });
+document.getElementById('btn-finish').addEventListener('click', ()=>{ soundClick(); stopSpeech(); show('screen-quiz'); renderRetell(); });
+document.getElementById('btn-back-main').addEventListener('click', ()=>{ soundClick(); show('screen-main'); });
+document.getElementById('btn-check-quiz').addEventListener('click', checkRetell);
+document.getElementById('btn-again').addEventListener('click', ()=>{ soundClick(); show('screen-start'); });
+
+document.addEventListener('keydown', (e)=>{
+  if(e.key === 'm' || e.key === 'M'){ muted = !muted; showToast(muted ? '🔇 Sound off' : '🔊 Sound on'); }
+  if(e.key === 'Escape'){ stopSpeech(); show('screen-main'); }
+});
+
+/* speechSynthesis voices load async */
+if('speechSynthesis' in window){
+  speechSynthesis.onvoiceschanged = ()=>{ /* voices ready */ };
+}
+</script>
+</body>
+</html>
